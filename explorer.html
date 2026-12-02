@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport explorer · World Sports Atlas</title>
+<meta name="description" content="Pick a sport and see everything about it: its events and tournaments, clubs and teams, leagues, federations, awards and greatest players.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="explorer">
+<main class="tool">
+  <section class="hero" style="text-align:center"><p class="kicker">Interactive · Sport explorer</p><h1>Pick a sport, <span class="grad">see its whole world</span></h1><p class="lead" style="margin:0 auto">Events, clubs and teams, leagues, federations, trophies and the greatest players of each sport, best known first.</p></section>
+  <div class="sys" id="sys"></div>
+  <div id="out"><p class="muted">Loading the lists…</p></div>
+</main>
+<script src="data-index.js"></script>
+<script src="sportsart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, esc } = MA, $ = s => document.querySelector(s);
+  const T0 = typeof EDU_TYPES !== "undefined" ? EDU_TYPES : {};
+  const SP = [["football", "Football"], ["basketball", "Basketball"], ["tennis", "Tennis"], ["baseball", "Baseball"], ["hockey", "Ice hockey"], ["amfootball", "American football"], ["rugby", "Rugby"], ["golf", "Golf"], ["bike", "Cycling"], ["swim", "Swimming"], ["track", "Athletics"], ["glove", "Combat sports"]];
+  const KS = ["sport", "event", "award", "club", "team", "national", "league", "body", "footballer", "teamstar", "racket", "athlete", "fighter", "coach"].filter(k => T0[k]);
+  let cur = "football";
+  $("#sys").innerHTML = SP.map(([k, n]) => `<button type="button" data-k="${k}"${k === cur ? ' class="on"' : ""}><svg viewBox="0 0 220 150">${SportsArt.E[k](140)}</svg>${esc(n)}</button>`).join("");
+  const txt = x => (String(x[0] || "") + " " + String(x[9] || "") + " " + String(x[10] || "") + " " + String(x[11] || "")).toLowerCase();
+  const of = (k, x) => k === "footballer" || k === "club" || k === "coach" ? "football" : k === "racket" ? (/golf/.test(txt(x)) ? "golf" : "tennis") : k === "fighter" ? "glove" : SportsArt.sportOf(txt(x));
+  function draw() {
+    const name = SP.find(s => s[0] === cur)[1];
+    const sec = KS.map(k => [k, (window.EDU[k] || []).filter(x => of(k, x) === cur)]).filter(p => p[1].length);
+    $("#out").innerHTML = `<h2 style="margin-top:20px">${esc(name)}</h2>` + (sec.length ? sec.map(([k, L]) => `<div class="rowh"><h3>${KINDS[k][1]} ${esc(KINDS[k][0])} <small class="muted">${L.length}</small></h3></div><div class="row">${L.slice(0, 14).map(x => MA.card(k, x)).join("")}</div>`).join("") : "<p class='muted'>Nothing listed for this sport yet.</p>");
+  }
+  $("#sys").onclick = e => { const b = e.target.closest("button"); if (!b) return; cur = b.dataset.k; document.querySelectorAll("#sys button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+  Promise.all(KS.map(MA.loadKind)).then(draw);
+})();
+</script><script src="chat.js" data-site="World Sports Atlas" data-repo="enzo-bet/world-sports-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="sports" defer></script>
+</body>
+</html>

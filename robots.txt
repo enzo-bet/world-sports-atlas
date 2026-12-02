@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://world-sports-atlas.vercel.app/sitemap.xml
