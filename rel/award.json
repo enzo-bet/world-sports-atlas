@@ -124,7 +124,7 @@
 "907528":[["know","resource",155223,"National Basketball Association",1],["media","film",1212587,"Woman of the Year",1]],
 "2576471":[["know","resource",155223,"National Basketball Association",1]],
 "2540811":[["media","press",50009,"El País",1],["know","country",739,"Colombia",1]],
-"1766360":[["media","press",1067299,"Toronto Star",1],["know","machine",7220961,"Shovel",1],["media","website",2410130,"The Canadian Press",1],["media","press",604525,"The Globe and Mail",1],["media","press",3083289,"La Presse",1],["media","press",1812075,"National Post",1],["media","youtuber",209518,"Wayne Gretzky",1],["media","youtuber",23540953,"Alphonso Davies",1]],
+"1766360":[["media","press",1067299,"Toronto Star",1],["know","machine",7220961,"Shovel",1],["trades","handtool",7220961,"Shovel",1],["media","website",2410130,"The Canadian Press",1],["media","press",604525,"The Globe and Mail",1],["media","press",3083289,"La Presse",1],["media","press",1812075,"National Post",1],["media","youtuber",209518,"Wayne Gretzky",1]],
 "3650115":[["know","country",236,"Montenegro",1]],
 "1388552":[["politics","politician",483437,"Sepp Blatter",1]],
 "1741563":[["know","resource",155223,"National Basketball Association",1]],
